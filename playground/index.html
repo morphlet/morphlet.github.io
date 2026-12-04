@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Morphlet playground</title>
+<meta name="description" content="Tune the spring, blur and threshold of Morphlet tabs and copy the code.">
+<meta name="theme-color" content="#05070a">
+<link rel="canonical" href="https://morphlet.github.io/playground/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Morphlet playground">
+<meta property="og:description" content="Tune the spring, blur and threshold of Morphlet tabs and copy the code.">
+<meta property="og:url" content="https://morphlet.github.io/playground/">
+<meta property="og:image" content="https://morphlet.github.io/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="../assets/icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap">
+<link rel="stylesheet" href="../lib/morphlet.css">
+<link rel="stylesheet" href="../assets/site.css">
+</head>
+<body>
+<header class="wrap"><div class="top">
+<a class="brand" href="../">
+<svg width="30" height="16" viewBox="0 0 30 16" aria-hidden="true"><circle cx="4" cy="8" r="3" fill="#8e8e93"/><rect x="10" y="2" width="19" height="12" rx="6" fill="#e8edf2"/></svg>
+<span>Morphlet</span><span class="version">v0.1.0</span></a>
+<nav aria-label="Main"><a href="../">home</a><a href="./" aria-current="page">playground</a><a href="https://github.com/morphlet/morphlet">github</a></nav>
+</div></header>
+<main class="wrap pg">
+<div class="pg-head"><span class="eyebrow">Morphlet · playground</span><h1>Tap a tab and watch it pour.</h1></div>
+<div class="pg-stage" id="stage"><morphlet-tabs id="tabs" aria-label="Panels" labels="One,Two,Three,Four,Five,Six" value="1"></morphlet-tabs><span class="caption" id="pos"></span></div>
+<div class="pg-side panel"><h3>Tune it</h3>
+<label class="slider"><span><span>Stiffness</span><output id="stiffness-out">150</output></span><input id="stiffness" type="range" min="40" max="400" step="1" value="150"></label>
+<label class="slider"><span><span>Damping</span><output id="damping-out">21</output></span><input id="damping" type="range" min="4" max="60" step="0.5" value="21"></label>
+<label class="slider"><span><span>Blur</span><output id="blur-out">4</output></span><input id="blur" type="range" min="0" max="10" step="0.5" value="4"></label>
+<label class="slider"><span><span>Alpha gain</span><output id="gain-out">24</output></span><input id="gain" type="range" min="2" max="60" step="1" value="24"></label>
+<label class="slider"><span><span>Alpha offset</span><output id="offset-out">-11.5</output></span><input id="offset" type="range" min="-30" max="0" step="0.5" value="-11.5"></label>
+<label class="field">Labels, separated by commas<input id="labels" value="One,Two,Three,Four,Five,Six" autocomplete="off" spellcheck="false" maxlength="80"></label>
+<div class="swatches" id="swatches" role="group" aria-label="Theme"></div>
+<div class="chips"><button class="chip" id="slow" aria-pressed="false">Slow motion</button><button class="chip" id="raw" aria-pressed="false">Raw shapes</button><button class="chip" id="auto" aria-pressed="false">Autoplay</button><button class="chip" id="reset">Reset</button></div>
+<pre class="readout" id="readout"></pre></div>
+<div class="panel code pg-code"><div class="kv"><span>your settings</span><button class="chip" id="copy">Copy code</button></div><pre id="snippet" tabindex="0" aria-label="Code for these settings"></pre></div>
+</main>
+<footer class="wrap"><div class="foot">
+<span>Morphlet · extracted from the SourceConsole inspector · MIT</span>
+<span><a href="https://github.com/morphlet/morphlet">github.com/morphlet</a><a href="https://github.com/morphlet/morphlet/blob/main/docs/api.md">API</a><a href="https://github.com/morphlet/morphlet/blob/main/CHANGELOG.md">Changelog</a></span>
+</div></footer>
+<script type="module" src="../lib/element.js"></script>
+<script type="module" src="../assets/playground.js"></script>
+</body>
+</html>

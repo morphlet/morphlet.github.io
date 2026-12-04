@@ -1,0 +1,53 @@
+morphlet-tabs {
+  position: relative;
+  display: inline-flex;
+  height: 40px;
+  direction: ltr;
+  vertical-align: middle;
+  -webkit-tap-highlight-color: transparent;
+}
+.morphlet-svg { position: absolute; inset: 0 auto auto 0; overflow: visible; pointer-events: none; }
+.morphlet-goo { fill: var(--morphlet-pill, #fff); }
+.morphlet-dot { fill: var(--morphlet-dot, #8e8e93); }
+.morphlet-tab {
+  position: relative;
+  flex: none;
+  height: 40px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 20px;
+  background: none;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+.morphlet-tab:focus-visible { outline: 2px solid var(--morphlet-focus, #0a84ff); outline-offset: 1px; }
+.morphlet-label {
+  width: 0;
+  display: flex;
+  justify-content: center;
+  white-space: nowrap;
+  unicode-bidi: plaintext;
+  color: var(--morphlet-label, #1c1c1e);
+  font: var(--morphlet-font, 700 11px/1 -apple-system, BlinkMacSystemFont, Inter, system-ui, sans-serif);
+}
+.morphlet-badge {
+  position: absolute;
+  top: 8px;
+  right: 4px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--morphlet-badge, #ff453a);
+  pointer-events: none;
+}
+/* debug: the shapes as drawn, before the filter */
+morphlet-tabs[debug] .morphlet-goo { fill: rgb(255 159 10 / .22); stroke: #ff9f0a; stroke-width: .8; }
+morphlet-tabs[debug] .morphlet-strand { fill: rgb(100 210 255 / .35); stroke: #64d2ff; }
+morphlet-tabs[debug] .morphlet-label { color: currentColor; }
+@media (forced-colors: active) {
+  .morphlet-goo { fill: Highlight; }
+  .morphlet-dot { fill: ButtonText; }
+  .morphlet-label { color: HighlightText; forced-color-adjust: none; }
+}

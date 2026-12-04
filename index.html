@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Morphlet: the tab that pours</title>
+<meta name="description" content="An open-source tab indicator that moves like a drop of liquid. SVG, a damped spring, no dependencies.">
+<meta name="theme-color" content="#05070a">
+<link rel="canonical" href="https://morphlet.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Morphlet: the tab that pours">
+<meta property="og:description" content="An open-source tab indicator that moves like a drop of liquid. SVG, a damped spring, no dependencies.">
+<meta property="og:url" content="https://morphlet.github.io/">
+<meta property="og:image" content="https://morphlet.github.io/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="assets/icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap">
+<link rel="stylesheet" href="lib/morphlet.css">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<svg class="sprite" aria-hidden="true">
+<filter id="goo" x="-20%" y="-60%" width="140%" height="220%" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="4"/><feColorMatrix values="1 0 0 0 0 0 1 0 0 0 0 0 1 0 0 0 0 0 24 -11.5"/></filter>
+<filter id="f3-blur" x="-50%" y="-50%" width="200%" height="200%" color-interpolation-filters="sRGB"><feGaussianBlur/></filter>
+<filter id="f3-cut" x="-50%" y="-50%" width="200%" height="200%" color-interpolation-filters="sRGB"><feGaussianBlur/><feColorMatrix/></filter>
+</svg>
+<header class="wrap"><div class="top">
+<a class="brand" href="./">
+<svg width="30" height="16" viewBox="0 0 30 16" aria-hidden="true"><circle cx="4" cy="8" r="3" fill="#8e8e93"/><rect x="10" y="2" width="19" height="12" rx="6" fill="#e8edf2"/></svg>
+<span>Morphlet</span><span class="version">v0.1.0</span></a>
+<nav aria-label="Main"><a href="#pour">01 pour</a><a href="#spring">02 spring</a><a href="#threshold">03 threshold</a><a href="#curves">04 curves</a><a href="#anatomy">05 anatomy</a><a href="#colour">06 colour</a><a href="#use">use</a><a href="playground/">playground</a></nav>
+</div></header>
+<main>
+<section class="wrap hero">
+<div class="hero-head">
+<div class="copy">
+<span class="eyebrow">Open-source UI element · SVG · no dependencies</span>
+<h1>The tab that pours.</h1>
+<p class="lede">Morphlet moves the selection like a drop of liquid: two pills and a strand, fused by a blur and an alpha threshold, driven by a damped spring. Every figure on this page is computed live from the same functions the library ships.</p>
+<div class="actions"><a class="btn solid" href="https://github.com/morphlet/morphlet"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg>View on GitHub</a><a class="btn" href="playground/">Open playground</a></div>
+</div>
+<div class="telemetry" id="tele"></div>
+</div>
+<div class="panel stage">
+<span class="caption">FIG. 00 · live</span><span class="caption">tap a tab</span>
+<div class="scaled"><svg id="hero" viewBox="0 8 240 60" aria-hidden="true">
+<g stroke="#ff9f0a" stroke-width=".35"><line id="dim-l" y1="55.5" y2="60.5"/><line id="dim-r" y1="55.5" y2="60.5"/><line id="dim" y1="58" y2="58"/></g>
+<text id="dim-t" y="65" text-anchor="middle" fill="#ffb340" style="font-size:3.4px"></text>
+<line id="axis" y1="30" y2="30" stroke="rgb(100 170 255 / .25)" stroke-width=".25" stroke-dasharray="1 1"/>
+<g id="hero-dots" fill="#8e8e93"></g>
+<g class="goo" filter="url(#goo)" fill="#fff" opacity=".95"><rect/><rect/><path/></g>
+<g id="hero-labels" fill="#0b0d10" text-anchor="middle"></g><g class="raw" fill="none" stroke-width=".45"><rect stroke="#ff9f0a"/><rect stroke="#ff9f0a"/><path stroke="#64d2ff"/></g></svg>
+<div role="tablist" aria-label="Demo tabs" id="hero-tabs"></div></div>
+<div class="chips"><button class="chip" id="auto" aria-pressed="true">Autoplay</button><button class="chip" id="raw" aria-pressed="false">Show raw shapes</button><button class="chip" id="slow" aria-pressed="false">Slow motion 0.2×</button></div>
+</div>
+</section>
+
+<section class="wrap fig" id="pour"><div class="row wide">
+<div class="copy" style="flex:1 1 320px">
+<span class="eyebrow">Fig. 01 · the pour</span><h2>Three shapes, one surface.</h2>
+<p>The old pill drains, the new pill fills, and a capsule bridges them. The outlines show what is drawn; the white shows what survives the filter. Drag f to stop time.</p>
+<label class="slider"><span><span>progress f</span><output id="scrub-out">0</output></span><input id="scrub" type="range" min="0" max="1" step="0.005" value="0"></label>
+<div class="chips"><button class="chip" id="resume">Pause</button></div>
+</div>
+<div class="panel" style="flex:2 1 520px"><svg id="f1" viewBox="0 0 140 52" width="100%" aria-hidden="true" overflow="visible">
+<g class="goo" filter="url(#goo)" fill="#fff" opacity=".92"><rect/><rect/><path/></g><g class="raw" fill="none" stroke-width=".45"><rect stroke="#ff9f0a"/><rect stroke="#ff9f0a"/><path stroke="#64d2ff"/></g>
+<g fill="#64d2ff" text-anchor="middle"><g id="f1-head"><circle cy="22" r=".9"/><text y="12" style="font-size:2.6px">head</text></g><g id="f1-tail"><circle cy="22" r=".9"/><text y="12" style="font-size:2.6px">tail</text></g></g>
+<path d="M30 44H110M30 42.5V45.5M110 42.5V45.5" stroke="rgb(232 237 242 / .4)" stroke-width=".3"/>
+<g fill="rgb(232 237 242 / .7)" text-anchor="middle"><text x="30" y="49.5" style="font-size:2.6px">A</text><text x="110" y="49.5" style="font-size:2.6px">B</text><text x="70" y="49.5" style="font-size:2.6px">len = 80</text></g></svg>
+<div class="tags"><div class="tag" id="f1-a"></div><div class="tag" id="f1-b"></div><div class="tag cyan" id="f1-w"></div></div></div>
+</div></section>
+
+<section class="wrap fig" id="spring"><div class="copy top-copy">
+<span class="eyebrow">Fig. 02 · the spring</span><h2>Slightly under‑damped, on purpose.</h2>
+<p>ẍ = k(target − x) − c·ẋ, integrated in four sub-steps per frame. A damping ratio just under 1 lets the liquid overshoot a hair and settle, which reads as weight.</p></div>
+<div class="row"><div class="panel" style="flex:3 1 480px"><svg id="f2" viewBox="0 0 600 260" width="100%" role="img">
+<g id="f2-grid"></g><polyline id="f2-line" fill="none" stroke="#64d2ff" stroke-width="2.2" stroke-linejoin="round"/>
+<line id="f2-peak" stroke="#ff9f0a"/><text id="f2-peak-t" fill="#ffb340"></text>
+<line id="f2-settle" y1="20" y2="236" stroke="rgb(232 237 242 / .35)" stroke-dasharray="3 3"/><text id="f2-settle-t" y="34" fill="rgb(232 237 242 / .7)"></text>
+<circle id="f2-dot" r="6" fill="#fff"/></svg></div>
+<div class="stack" style="flex:1 1 260px"><div class="panel"><span class="caption">phase portrait · x vs ẋ</span>
+<svg viewBox="0 0 240 170" width="100%" aria-hidden="true" style="margin-top:8px"><line id="f2-v0" x1="20" x2="232" stroke="rgb(100 170 255 / .25)"/><line id="f2-x1" y1="8" y2="162" stroke="rgb(255 159 10 / .5)" stroke-dasharray="3 3"/><polyline id="f2-phase" fill="none" stroke="#bf9cff" stroke-width="1.8"/><circle id="f2-pdot" r="5" fill="#fff"/></svg></div>
+<div class="panel stack"><label class="slider"><span><span>stiffness k</span><output id="k-out">150</output></span><input id="k" type="range" min="40" max="400" step="1" value="150"></label><label class="slider"><span><span>damping c</span><output id="c-out">21</output></span><input id="c" type="range" min="4" max="60" step="0.5" value="21"></label>
+<span class="kv caption" style="color:var(--cyan);font-size:12px"><span>ζ = c / 2√k</span><span id="zeta"></span></span><span class="caption" style="line-height:1.5">These sliders drive the hero above too.</span></div></div></div></section>
+
+<section class="wrap fig" id="threshold"><div class="copy top-copy">
+<span class="eyebrow">Fig. 03 · the threshold</span><h2>Blur makes them touch. Contrast makes them one.</h2>
+<p>A Gaussian blur spreads each shape’s alpha. A colour matrix then maps α to gain·α + offset and clips it. Where two blurred fields add up past the edge, the shapes fuse with a smooth neck.</p></div>
+<div class="row"><div class="panel stack tight" style="flex:1 1 280px"><span class="caption">transfer · α → α′</span>
+<svg id="f3" viewBox="0 0 240 200" width="100%" role="img"><rect x="30" y="10" width="200" height="160" fill="none" stroke="rgb(100 170 255 / .25)"/><path d="M30 170L230 10" stroke="rgb(232 237 242 / .22)" stroke-dasharray="3 3"/><polyline id="f3-curve" fill="none" stroke="#64d2ff" stroke-width="2.4"/><line id="f3-edge" y1="10" y2="170" stroke="#ff9f0a"/><text id="f3-edge-t" y="24" fill="#ffb340" style="font-size:10px"></text><g fill="#8e8e93"><text x="30" y="188" style="font-size:10px">0</text><text x="230" y="188" text-anchor="end" style="font-size:10px">α = 1</text></g></svg>
+<label class="slider"><span><span>gain</span><output id="gain-out">24</output></span><input id="gain" type="range" min="2" max="60" step="1" value="24"></label><label class="slider"><span><span>offset</span><output id="offset-out">-11.5</output></span><input id="offset" type="range" min="-30" max="0" step="0.5" value="-11.5"></label><label class="slider"><span><span>blur σ</span><output id="blur-out">4</output></span><input id="blur" type="range" min="1" max="10" step="0.5" value="4"></label></div>
+<div class="three" style="flex:2 1 480px" id="f3-panels"></div></div></section>
+
+<section class="wrap fig" id="curves"><div class="row wide" style="align-items:center">
+<div class="copy" style="flex:1 1 320px"><span class="eyebrow">Fig. 04 · the curves</span><h2>The head leaves early. The tail waits.</h2>
+<p>Offsetting the two ends of the strand is what makes it stretch and snap instead of slide. The waist pinches hardest at the midpoint.</p>
+<div class="legend"><span style="--c:#64d2ff"><i></i>head = 1 − (1 − min(1, 1.8f))²</span><span style="--c:#ff9f0a"><i></i>tail = max(0, (f − .45) / .55)²</span><span style="--c:#bf9cff"><i></i>pinch = sin(πf)</span></div></div>
+<div class="panel" style="flex:1 1 480px"><svg id="f4" viewBox="0 0 520 300" width="100%" role="img" aria-label="Head, tail and pinch curves against pour progress f"></svg></div></div></section>
+
+<section class="wrap fig" id="anatomy"><div class="copy top-copy">
+<span class="eyebrow">Fig. 05 · anatomy &amp; spec</span><h2>Two pills, one strand, one filter.</h2>
+<p>One pour, One → Two, stopped at six values of f. “Drawn” is the raw geometry. “Seen” is what is left after a blur and a hard alpha threshold fuse it.</p></div>
+<div class="anatomy" id="cells"></div>
+<div class="keys"><span><i class="k-pill"></i>Pills: old shrinks, new grows</span><span><i class="k-strand"></i>Strand: head leads, tail follows, waist pinches</span></div>
+<div class="specs" id="specs"></div></section>
+
+<section class="wrap fig" id="colour"><div class="copy top-copy">
+<span class="eyebrow">Fig. 06 · colour</span><h2>One shape, any colour.</h2>
+<p>Six themes on the same physics, each one a real <code>&lt;morphlet-tabs&gt;</code>. Resting tabs are neutral grey dots; only the liquid carries colour.</p></div><div class="themes" id="themes"></div></section>
+
+<section class="wrap fig" id="use"><div class="copy top-copy"><span class="eyebrow">Use it</span><h2>Two tags and an element.</h2></div>
+<div class="row"><div class="panel code" style="flex:3 1 480px"><div class="kv"><span>index.html</span><button class="chip" id="copy">Copy code</button></div>
+<pre id="snippet" tabindex="0" aria-label="Example code"><span class="c">&lt;!-- styles + element --&gt;</span>
+<span class="t">&lt;link</span> <span class="a">rel</span>=<span class="s">"stylesheet"</span> <span class="a">href</span>=<span class="s">"https://cdn.jsdelivr.net/gh/morphlet/morphlet@0.1.0/src/morphlet.css"</span><span class="t">&gt;</span>
+<span class="t">&lt;script</span> <span class="a">type</span>=<span class="s">"module"</span> <span class="a">src</span>=<span class="s">"https://cdn.jsdelivr.net/gh/morphlet/morphlet@0.1.0/src/element.js"</span><span class="t">&gt;&lt;/script&gt;</span>
+
+<span class="t">&lt;morphlet-tabs</span> <span class="a">aria-label</span>=<span class="s">"Panels"</span> <span class="a">labels</span>=<span class="s">"One,Two,Three,Four,Five,Six"</span> <span class="a">value</span>=<span class="s">"1"</span><span class="t">&gt;&lt;/morphlet-tabs&gt;</span></pre></div>
+<div class="facts" style="flex:2 1 320px"><div class="fact"><b>0</b><span>dependencies</span></div><div class="fact"><b>5.2 KB</b><span>gzipped, unminified</span></div><div class="fact"><b>11</b><span>unit tests, node:test</span></div><div class="fact"><b>MIT</b><span>license</span></div></div></div>
+<div class="notes"><div class="note"><h3>Accessible</h3><p>tablist and tab roles, roving focus, arrow keys, Home and End.</p></div><div class="note"><h3>Calm when asked</h3><p>With reduced motion on, the pill jumps instead of pouring.</p></div><div class="note"><h3>Pure core</h3><p>Geometry and physics have no DOM, so you can port them to Canvas, React Native or SwiftUI.</p></div><div class="note"><h3>Themeable</h3><p>Six CSS custom properties for pill, label, dot, badge, font and focus.</p></div></div></section>
+</main>
+<footer class="wrap"><div class="foot">
+<span>Morphlet · extracted from the SourceConsole inspector · MIT</span>
+<span><a href="https://github.com/morphlet/morphlet">github.com/morphlet</a><a href="https://github.com/morphlet/morphlet/blob/main/docs/api.md">API</a><a href="https://github.com/morphlet/morphlet/blob/main/CHANGELOG.md">Changelog</a></span>
+</div></footer>
+<script type="module" src="lib/element.js"></script>
+<script type="module" src="assets/landing.js"></script>
+</body>
+</html>
